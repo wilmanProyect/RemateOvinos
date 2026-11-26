@@ -1,0 +1,197 @@
+/* Paleta tomada del logo "Encuentro Genético" */
+:root {
+  --green-900: #0f2f2b;
+  --green-800: #153d38;
+  --green-700: #1a4a44;
+  --cream: #ece1c9;
+  --cream-soft: #d9ccb0;
+  --gold: #b09a62;
+  --gold-light: #cdb67c;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at top, rgba(205, 182, 124, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--green-800) 0%, var(--green-900) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.25rem 2rem;
+}
+
+/* Logo */
+.hero { width: 100%; display: flex; justify-content: center; }
+
+.logo {
+  width: min(620px, 92vw);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+  animation: fadeUp 0.9s ease both;
+}
+
+/* Sección de descargas */
+.downloads {
+  width: 100%;
+  max-width: 820px;
+  margin-top: 2.5rem;
+  text-align: center;
+  animation: fadeUp 0.9s 0.15s ease both;
+}
+
+.divider {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.divider span {
+  position: relative;
+  width: min(360px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.divider span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+}
+
+.intro {
+  margin-top: 0.4rem;
+  color: var(--cream-soft);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.cards {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.25rem 1.75rem 2rem;
+  border-radius: var(--radius);
+  background: rgba(236, 225, 201, 0.05);
+  border: 1px solid rgba(176, 154, 98, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(176, 154, 98, 0.18);
+  border-radius: calc(var(--radius) - 4px);
+  pointer-events: none;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  background: rgba(236, 225, 201, 0.08);
+}
+
+.card-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--green-700);
+  margin-bottom: 1.1rem;
+}
+.card-icon svg,
+.btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card-icon svg { width: 30px; height: 30px; }
+
+.card h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+
+.meta {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.btn {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold));
+  color: var(--green-900);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(217, 204, 176, 0.55);
+  text-align: center;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
